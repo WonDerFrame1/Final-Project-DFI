@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DFI - About Us</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* BASE STYLES (Mobile First) */
+        body {
+            margin: 0;
+            font-family: 'IBM Plex Sans Thai', sans-serif;
+            background-color: #05040d;
+            color: white;
+            height: 100vh;
+            padding: 0;
+            position: relative;
+            overflow: hidden; 
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image:
+                linear-gradient(to right bottom, #05040d, #06050f, #080611, #090813, #0a0915, #0b0a17, #0c0b19, #0d0c1b, #0f0d1d, #100e1f, #110f21, #121023);
+        }
+
+        /* HEADER STYLES - ADJUSTED TO MATCH INDEX.HTML MOBILE VIEW */
+        header {
+            display: flex;
+            justify-content: space-between;
+            color: white;
+            align-items: center;
+            /* ปรับ padding ให้เท่ากับ index.html ใน mobile: 10px 10px */
+            padding: 10px 10px; 
+            position: relative;
+            z-index: 1;
+            flex-shrink: 0; 
+        }
+
+        .logo img {
+            /* ปรับขนาดโลโก้ให้เท่ากับ index.html ใน mobile: 80px */
+            height: 80px; 
+            width: auto;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap; 
+            /* ปรับ gap ให้เท่ากับ index.html ใน mobile: 5px */
+            gap: 5px; 
+        }
+
+        .nav-menu nav {
+            /* ลบ margin-top ที่เคยตั้งไว้ */
+            margin-top: 0;
+            /* เพิ่ม display: flex, flex-wrap: nowrap และ gap สำหรับ nav ใน mobile (เหมือน index) */
+            display: flex; 
+            flex-wrap: nowrap;
+            gap: 5px;
+        }
+
+        .nav-menu nav a {
+            /* ปรับ margin ให้เท่ากับ index.html ใน mobile: 0 3px */
+            margin: 0 3px; 
+            color: #ffffff;
+            text-decoration: none;
+            /* ปรับ font-size ให้เท่ากับ index.html ใน mobile: 0.65rem */
+            font-size: 0.65rem; 
+            /* สำคัญ: ป้องกันการตกบรรทัด */
+            white-space: nowrap; 
+            /* ปรับ padding ให้เท่ากับ index.html ใน mobile: 5px 3px */
+            padding: 5px 3px; 
+        }
+        
+        .nav-menu nav a.active {
+            font-weight: bold;
+            /* **แก้ไข: ลบเส้นใต้ active ออก (ตามโค้ดเดิม) ** */
+            text-decoration: none; 
+        }
+        
+        /* เพิ่ม .free-trial style สำหรับ mobile เพื่อรองรับปุ่มในอนาคต (แม้หน้านี้จะไม่มี) */
+        .free-trial {
+            padding: 8px 15px; 
+            font-size: 0.75rem;
+            /* เพิ่มโค้ดที่จำเป็นหากมีการใช้งานปุ่ม Free Trial ในหน้านี้ */
+            background: linear-gradient(to right, #56ccf2, #2f80ed);
+            border-radius: 20px;
+            font-weight: bold;
+            color: white; 
+            border: none;
+            cursor: pointer;
+            text-decoration: none; 
+            display: inline-block;
+            transition: all 0.3s ease-in-out;
+        }
+
+
+        /* MAIN CONTAINER - Mobile adjustments */
+        .main-container {
+            padding: 0 20px; 
+            margin-top: -30px; 
+            height: calc(100vh - 90px); 
+            overflow-y: auto; 
+            -webkit-overflow-scrolling: touch; 
+        }
+
+        .about-section h1 {
+            font-size: 36px; 
+            margin-bottom: 15px;
+            color: #56ccf2;
+            text-shadow: 0 0 10px #2f80ed, 0 0 20px #2f80ed;
+        }
+
+        .about-section p {
+            font-size: 14px; 
+            line-height: 1.6;
+            color: white;
+        }
+
+        .team-section {
+            margin-top: 30px; 
+            padding-bottom: 20px; 
+        }
+
+        .team-section h2 {
+            font-size: 28px; 
+            margin-bottom: 30px; 
+            color: #56ccf2;
+            text-shadow: 0 0 10px #2f80ed, 0 0 20px #2f80ed;
+            text-align: center; 
+        }
+
+        .team-members {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap; 
+            gap: 20px; 
+            width: 100%; 
+        }
+
+        .team-member {
+            text-align: center;
+            width: 45%; 
+        }
+
+        .team-member img {
+            width: 100px; 
+            height: 100px; 
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 5px; 
+        }
+
+        .team-member h3 {
+            font-size: 16px; 
+            margin-bottom: 0;
+            line-height: 1.2;
+        }
+
+        .team-member p {
+            font-size: 12px; 
+            color: #ccc;
+            margin-top: 0;
+            line-height: 1.2;
+        }
+
+        /* MEDIA QUERY FOR PC/DESKTOP (min-width 768px) */
+        @media (min-width: 768px) {
+            /* Header Reset to PC Values */
+            header {
+                padding: 0px 50px 20px 70px; 
+            }
+            .logo img {
+                height: 130px; 
+            }
+            .nav-menu {
+                gap: 20px;
+            }
+             .nav-menu nav a {
+                margin: 0 10px;
+                font-size: 1rem; /* Full size on PC */
+                padding: 0;
+            }
+             .nav-menu nav {
+                /* ลบการตั้งค่า mobile flex-wrap/gap ออกไป */
+                display: block; 
+                flex-wrap: wrap; 
+                gap: initial;
+            }
+
+
+            /* Main Content Reset to PC Values */
+            .main-container {
+                padding: 0 100px;
+                margin-top: -60px; 
+                height: auto; 
+                overflow-y: hidden; 
+            }
+            
+            .about-section h1 {
+                font-size: 48px; 
+            }
+
+            .about-section p {
+                font-size: 16px; 
+            }
+
+            /* Team Section Reset to PC Values */
+            .team-section {
+                margin-top: 0px; 
+                padding-bottom: 0;
+            }
+            
+            .team-section h2 {
+                font-size: 36px; 
+                text-align: left; 
+            }
+
+            .team-members {
+                gap: 80px; 
+                flex-wrap: nowrap; 
+            }
+
+            .team-member {
+                width: auto; 
+            }
+
+            .team-member img {
+                width: 120px; 
+                height: 120px;
+            }
+
+            .team-member h3 {
+                font-size: 20px; 
+            }
+
+            .team-member p {
+                font-size: 14px; 
+            }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="bg-canvas"></canvas>
+    <header>
+        <a href="index.html">
+            <div class="logo">
+                <img src="imge\Logo 1.png" alt="DFI Logo" onerror="this.onerror=null;this.src='https://placehold.co/200x80/0f0c1f/ffffff?text=DFI';">
+            </div>
+        </a>
+        <div class="nav-menu">
+            <nav>
+                <a href="introduction.html">Introduction</a>
+                <a href="image-detection.html">Image Detection</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="about us.html" class="active">About Us</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <section class="about-section">
+            <h1>About Us</h1>
+            <p>The digital era has brought about an increase in image manipulation, blurring the line between genuine and doctored images. This rise in sophisticated forgeries poses a significant threat to the integrity of digital media, leading to the spread of misinformation and eroding public trust. To address this challenge, a remarkable tool has emerged, specifically designed to combat this issue using a combination of advanced forensic and deep learning techniques. We will delve into the inner workings of this tool, examining the complex algorithms and neural networks it employs to detect subtle artifacts and inconsistencies that are invisible to the human eye. By explaining the significance of its features, we aim to shed light on the cutting-edge technology that is crucial in the fight against digital image tampering.</p>
+        </section>
+
+        <section class="team-section">
+            <h2>Our team</h2>
+            <div class="team-members">
+                <div class="team-member">
+                    <img src="imge/Danupon.jpg" alt="Danupon Thepsing" onerror="this.onerror=null;this.src='https://placehold.co/120x120/cccccc/000000?text=Danupon';">
+                    <h3>Danupon Thepsing</h3>
+                    <p>danupon.thep@gmail.com</p>
+                </div>
+                <div class="team-member">
+                    <img src="imge/piraya.jpg" alt="Piraya Pongpimai" onerror="this.onerror=null;this.src='https://placehold.co/120x120/cccccc/000000?text=Piraya';">
+                    <h3>Piraya Pongpimai</h3>
+                    <p>piraya.ppi2003@gmail.com</p>
+                </div>
+                <div class="team-member">
+                    <img src="imge/kanokwan.jpg" alt="Kanokwan Klankaew" onerror="this.onerror=null;this.src='https://placehold.co/120x120/cccccc/000000?text=Kanokwan';">
+                    <h3>Kanokwan Klankaew</h3>
+                    <p>kanokwanklan.contact@gmail.com</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+    // --- JavaScript for Animated Background (Unchanged) ---
+    const canvas = document.getElementById('bg-canvas');
+    if (canvas) { 
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        let particlesArray;
+        class Particle {
+            constructor(x, y, size, color, speedX, speedY) {
+                this.x = x;
+                this.y = y;
+                this.size = size;
+                this.color = color;
+                this.speedX = speedX;
+                this.speedY = speedY;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+            update() {
+                if (this.x + this.size > canvas.width || this.x - this.size < 0) {
+                    this.speedX = -this.speedX;
+                }
+                if (this.y + this.size > canvas.height || this.y - this.size < 0) {
+                    this.speedY = -this.speedY;
+                }
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.draw();
+            }
+        }
+        function init() {
+            particlesArray = [];
+            let numberOfParticles = (canvas.height * canvas.width) / 12000;
+            for (let i = 0; i < numberOfParticles; i++) {
+                let size = (Math.random() * 2) + 1;
+                let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
+                let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+                let speedX = (Math.random() * 0.4) - 0.2;
+                let speedY = (Math.random() * 0.4) - 0.2;
+                let color = `rgba(86, 204, 242, 0.8)`; // Blue color
+                particlesArray.push(new Particle(x, y, size, color, speedX, speedY));
+            }
+        }
+        function connect() {
+            let opacityValue = 1;
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a; b < particlesArray.length; b++) {
+                    let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x))
+                                     + ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                    
+                    if (distance < (canvas.width/7) * (canvas.height/7)) {
+                        opacityValue = 1 - (distance/20000);
+                        ctx.strokeStyle = `rgba(86, 204, 242, ${opacityValue})`;
+                        ctx.lineWidth = 0.2;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+        function animate() {
+            requestAnimationFrame(animate);
+            if (ctx && particlesArray) { 
+                ctx.clearRect(0, 0, innerWidth, innerHeight);
+                for (let i = 0; i < particlesArray.length; i++) {
+                    particlesArray[i].update();
+                }
+                connect();
+            }
+        }
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            init();
+        });
+        init();
+        animate();
+    }
+    </script>
+
+</body>
+</html>
